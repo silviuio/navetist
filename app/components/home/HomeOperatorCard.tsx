@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { Bus, BusFront, TramFront, TrainFrontTunnel } from "lucide-react";
 import type { Operator } from "../../types/fares";
 import { getFaresByOperator } from "../../lib/fares";
+import { getAnnouncement } from "../../lib/upcomingChanges";
 import PriceChangeAlert from "./PriceChangeAlert";
 
 type Props = {
@@ -87,7 +88,7 @@ export default function HomeOperatorCard({
 
       <OperatorDescription operatorKey={operatorKey} />
 
-      {(operatorKey === "metrorex" || operatorKey === "integrated") && (
+      {getAnnouncement(operatorKey) && (
         <div className="mb-3" onClick={(e) => e.stopPropagation()}>
           <PriceChangeAlert operator={operatorKey} />
         </div>

@@ -9,8 +9,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import upcomingChanges from "../../data/upcoming-changes.json";
 import { formatDateRoLong } from "../../lib/dates";
+import { getAnnouncement } from "../../lib/upcomingChanges";
 import type { Operator } from "../../types/fares";
 
 type Props = {
@@ -23,9 +23,7 @@ function formatPrice(price: number): string {
 
 export default function PriceChangeAlert({ operator }: Props) {
   const [open, setOpen] = useState(false);
-  const announcement = upcomingChanges.announcements.find(
-    (item) => item.operator === operator,
-  );
+  const announcement = getAnnouncement(operator);
 
   if (!announcement) {
     return null;

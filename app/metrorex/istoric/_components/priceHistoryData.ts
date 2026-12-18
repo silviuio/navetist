@@ -1,5 +1,6 @@
 import priceHistory from "../../../data/metrorex-price-history.json";
 import inflation from "../../../data/romania-inflation.json";
+import { PRICE_CHANGE_ACTIVE } from "../../../lib/upcomingChanges";
 
 export type PriceHistoryEntry = {
   date: string;
@@ -46,7 +47,13 @@ function getInflationAdjustedPrice(date: string): number {
   return baseEntry.price * multiplier;
 }
 
-export const priceHistoryData: PriceHistoryEntry[] = priceHistory.entries.map(
+// Prețurile „anunțate” (upcoming) apar doar cât timp comutatorul de scumpiri
+// e pornit; altfel istoricul se oprește la ultimul preț real.
+const visibleEntries = priceHistory.entries.filter(
+  (e) => PRICE_CHANGE_ACTIVE || !("upcoming" in e && e.upcoming),
+);
+
+export const priceHistoryData: PriceHistoryEntry[] = visibleEntries.map(
   (e, index, entries) => {
     const previousPrice = entries[index - 1]?.price;
     const increasePercent =

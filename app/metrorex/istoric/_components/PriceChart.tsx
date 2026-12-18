@@ -68,10 +68,14 @@ export default function PriceChart() {
           <span className="w-5 border-t-2 border-dashed border-orange-300 inline-block" />
           <span className="text-zinc-400">Inflație</span>
         </div>
-        <div className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded-full bg-orange-400 inline-block" />
-          <span className="text-zinc-400">Preț 2026 anunțat</span>
-        </div>
+        {upcomingEntry && (
+          <div className="flex items-center gap-1.5">
+            <span className="w-3 h-3 rounded-full bg-orange-400 inline-block" />
+            <span className="text-zinc-400">
+              Preț {upcomingEntry.label} anunțat
+            </span>
+          </div>
+        )}
       </div>
 
       <ResponsiveContainer width="100%" height={320}>

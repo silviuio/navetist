@@ -2,21 +2,25 @@ import type { Metadata } from "next";
 import InflationConclusion from "./_components/InflationConclusion";
 import PriceChart from "./_components/PriceChart";
 import PriceHistoryTable from "./_components/PriceHistoryTable";
-import { inflationDataNote } from "./_components/priceHistoryData";
+import {
+  inflationDataNote,
+  latestPriceHistoryEntry,
+} from "./_components/priceHistoryData";
 import {
   NEXT_PRICE_CHANGE_DATE,
   formatDateRoMonthYear,
 } from "../../lib/dates";
 
 const nextChangeMonthYear = formatDateRoMonthYear(NEXT_PRICE_CHANGE_DATE);
+const latestPrice = latestPriceHistoryEntry.price.toLocaleString("ro-RO");
+const latestLabel = latestPriceHistoryEntry.label;
 
 export const metadata: Metadata = {
   title: "Evoluția prețului biletului de metrou București 2000–2026 | Navetist",
-  description: `Istoricul complet al prețurilor la metroul din București: de la ~1 RON în 2000 la 7 RON din ${nextChangeMonthYear}, comparat cu inflația cumulată.`,
+  description: `Istoricul complet al prețurilor la metroul din București: de la ~1 RON în 2000 la ${latestPrice} RON din ${latestLabel}, comparat cu inflația cumulată.`,
   openGraph: {
     title: "Evoluția prețului biletului de metrou București 2000–2026",
-    description:
-      "De la 1 RON în 2000 la 7 RON în 2026 — vezi cum a evoluat prețul călătoriei cu metroul în București față de inflație.",
+    description: `De la 1 RON în 2000 la ${latestPrice} RON azi — vezi cum a evoluat prețul călătoriei cu metroul în București față de inflație.`,
   },
 };
 
@@ -29,7 +33,11 @@ export default function MetrorexIstoricPage() {
         </h1>
         <p className="text-gray-400 text-sm max-w-xl">
           Prețul unei călătorii la metroul din București din 2000 până în
-          prezent, inclusiv majorarea anunțată pentru {nextChangeMonthYear}.
+          prezent
+          {nextChangeMonthYear
+            ? `, inclusiv majorarea anunțată pentru ${nextChangeMonthYear}`
+            : ""}
+          , comparat cu inflația cumulată.
         </p>
       </div>
 

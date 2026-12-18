@@ -39,9 +39,12 @@ export default function FareListWithFuturePrices({
   const [useFuturePrices, setUseFuturePrices] = useState(false);
 
   const effectivePendingChanges = useFuturePrices ? pendingChanges : {};
+  // Fără modificări anunțate (sau comutatorul oprit): fără banner și toggle.
+  const hasPendingChanges = Object.keys(pendingChanges).length > 0;
 
   return (
     <>
+      {hasPendingChanges && (
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-8">
         <div className="bg-orange-500/10 border border-orange-500/30 rounded-lg px-4 py-3 flex items-start gap-3">
           <span className="text-orange-400 text-lg leading-none mt-0.5">
@@ -79,6 +82,7 @@ export default function FareListWithFuturePrices({
           </button>
         </div>
       </div>
+      )}
 
       <div className="space-y-8">
         <FareGroup
