@@ -1,7 +1,8 @@
-import upcomingChanges from "../data/upcoming-changes.json";
+import { activeAnnouncements } from "./upcomingChanges";
 
 /**
- * Data efectivă a următoarei majorări de tarife.
+ * Data efectivă a următoarei majorări de tarife, sau "" dacă nu există
+ * niciun anunț activ (vezi `PRICE_CHANGE_ACTIVE`).
  * Source of truth: primul anunț din `upcoming-changes.json`.
  *
  * Asumăm că toate anunțurile curente au aceeași dată efectivă.
@@ -9,7 +10,7 @@ import upcomingChanges from "../data/upcoming-changes.json";
  * per operator (`getEffectiveDate(operator)`).
  */
 export const NEXT_PRICE_CHANGE_DATE: string =
-  upcomingChanges.announcements[0]?.effectiveDate ?? "";
+  activeAnnouncements[0]?.effectiveDate ?? "";
 
 /**
  * Formatează o dată ISO ca dată completă în română.

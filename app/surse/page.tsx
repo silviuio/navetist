@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { faresData } from "../lib/fares";
+import { PRICE_CHANGE_ACTIVE } from "../lib/upcomingChanges";
 
 export const metadata: Metadata = {
   title: "Surse de date — Tarife STB și Metrorex | Navetist",
-  description:
-    "Sursele folosite pentru tarifele și datele afișate pe Navetist: STB, Metrorex, INSSE și articole de presă.",
+  description: `Sursele folosite pentru tarifele și datele afișate pe Navetist: STB, Metrorex${
+    PRICE_CHANGE_ACTIVE ? ", INSSE și articole de presă" : " și INSSE"
+  }.`,
 };
 
 type SourceLink = {
@@ -20,7 +22,7 @@ type SourceCard = {
   links: SourceLink[];
 };
 
-const sources: SourceCard[] = [
+const baseSources: SourceCard[] = [
   {
     operator: "STB",
     fullName: "Societatea de Transport București",
@@ -49,6 +51,10 @@ const sources: SourceCard[] = [
       },
     ],
   },
+];
+
+// Articolele despre majorare apar doar cât timp scumpirea e afișată pe site.
+const priceChangeNewsSource: SourceCard =
   {
     operator: "Știri",
     fullName: "Articole despre majorarea tarifelor Metrorex",
@@ -81,8 +87,11 @@ const sources: SourceCard[] = [
         href: "https://hotnews.ro/scumpirea-biletului-de-la-metrou-amanata-pentru-60-de-zile-decizie-oficiala-ce-nereguli-a-gasit-noul-ministru-la-metrorex-si-ce-masuri-a-anuntat-e-strigator-la-cer-2232853",
       },
     ],
-  },
-];
+  };
+
+const sources: SourceCard[] = PRICE_CHANGE_ACTIVE
+  ? [...baseSources, priceChangeNewsSource]
+  : baseSources;
 
 export default function SursePage() {
   return (

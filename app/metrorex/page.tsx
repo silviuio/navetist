@@ -8,10 +8,17 @@ import MetrorexFareList from "./_components/MetrorexFareList";
 
 const nextChangeLabel = formatDateRoLong(NEXT_PRICE_CHANGE_DATE);
 
-export const metadata: Metadata = {
-  title: `Prețuri Metrorex 2026 — Scumpiri de la ${nextChangeLabel}, bilete și abonamente metrou București | Navetist`,
-  description: `Tarife actuale Metrorex și scumpirile anunțate de la ${nextChangeLabel}: bilet 1, 2 și 10 călătorii, abonamente 24h, 72h, săptămânal, lunar, 6 luni și anual pentru metroul din București.`,
-};
+export const metadata: Metadata = nextChangeLabel
+  ? {
+      title: `Prețuri Metrorex 2026 — Scumpiri de la ${nextChangeLabel}, bilete și abonamente metrou București | Navetist`,
+      description: `Tarife actuale Metrorex și scumpirile anunțate de la ${nextChangeLabel}: bilet 1, 2 și 10 călătorii, abonamente 24h, 72h, săptămânal, lunar, 6 luni și anual pentru metroul din București.`,
+    }
+  : {
+      title:
+        "Prețuri Metrorex 2026 — Bilete și abonamente metrou București | Navetist",
+      description:
+        "Tarife actuale Metrorex: bilet 1, 2 și 10 călătorii, abonamente 24h, 72h, săptămânal, lunar, 6 luni și anual pentru metroul din București.",
+    };
 
 const pendingChanges = getPendingChangesByOperator("metrorex");
 
